@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>图片压缩工具</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+    <header class="hero">
+        <div class="hero__content">
+            <h1>图片压缩工具</h1>
+            <p>快速压缩 JPG、PNG、WebP 等常见格式图片，保持高质量的同时大幅减少文件体积。</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <form id="upload-form" class="form" autocomplete="off">
+                <div id="drop-area" class="drop-area">
+                    <input id="file-input" type="file" name="images" accept="image/*" multiple />
+                    <div class="drop-area__icon">📁</div>
+                    <p class="drop-area__title">拖拽图片到这里，或点击选择文件</p>
+                    <p class="drop-area__subtitle">支持 JPG、PNG、WebP 等格式，最多一次上传 20 张</p>
+                </div>
+
+                <div class="quality">
+                    <label for="quality-select">压缩质量</label>
+                    <select id="quality-select" name="quality">
+                        <option value="high">高质量（推荐）</option>
+                        <option value="medium" selected>标准质量</option>
+                        <option value="low">体积优先</option>
+                        <option value="custom">自定义百分比</option>
+                    </select>
+                    <div id="custom-quality" class="custom-quality hidden">
+                        <input type="range" id="quality-range" min="1" max="100" value="65" />
+                        <span id="quality-value">65%</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn" id="compress-btn">开始压缩</button>
+            </form>
+        </section>
+
+        <section id="results" class="results hidden">
+            <div class="results__header">
+                <h2>压缩结果</h2>
+                <button class="btn btn--secondary" id="download-all" disabled>全部下载</button>
+            </div>
+            <div id="results-list" class="results__list"></div>
+        </section>
+    </main>
+
+    <template id="result-template">
+        <article class="result-card">
+            <div class="result-card__preview">
+                <div class="preview-group">
+                    <h3>原图</h3>
+                    <img class="preview-image preview-image--original" alt="原图预览" />
+                </div>
+                <div class="preview-group">
+                    <h3>压缩后</h3>
+                    <img class="preview-image preview-image--compressed" alt="压缩后预览" />
+                </div>
+            </div>
+            <div class="result-card__info">
+                <h3 class="result-card__title"></h3>
+                <ul class="result-card__stats"></ul>
+                <button class="btn btn--ghost result-card__download">下载图片</button>
+            </div>
+        </article>
+    </template>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>
